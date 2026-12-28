@@ -1,13 +1,17 @@
 import SectionHeader from '../components/SectionHeader';
 import Reveal from '../components/Reveal';
 import { moreBuilds } from '../content/projects';
+import { useLens } from '../hooks/useLens';
 
 export default function More() {
+  const { copy } = useLens();
+  const ordered = copy.moreOrder.map((title) => moreBuilds.find((m) => m.title === title)!);
+
   return (
     <section id="more" className="section wrap">
       <SectionHeader num="04" title="More builds" meta={`${moreBuilds.length} items`} />
       <ul className="more">
-        {moreBuilds.map((m) => (
+        {ordered.map((m) => (
           <Reveal as="li" key={m.title}>
             {m.href ? (
               <a href={m.href} target="_blank" rel="noreferrer" className="more__row">

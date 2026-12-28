@@ -3,7 +3,7 @@
 A single-page portfolio for an AI/ML engineer and data analyst. Dark "lab instrument" look, one lime accent, and demos that run in the page.
 
 - **Lens switch (ML Engineer / Data Analyst):** reorders the numbers, projects and skills, and changes the hero terminal and the default résumé. Link straight to a view with `?lens=ml` or `?lens=data`.
-- **Case studies:** TuringServe, GuardML, AdaptiveRAG, Olist. Each has a demo and a "How I measured it" panel with an honest caveat.
+- **Case studies:** TuringServe, GuardML, AdaptiveRAG, Leaf Scanner, NotTwice, TuringSQL, OfferLift, Olist. Each has a demo and a "How I measured it" panel with an honest caveat.
 - **Extras:** Ctrl+K command palette, dark and light themes, respects reduced motion, works on phones.
 
 ## Run it
@@ -42,3 +42,8 @@ Every project number is copied from the project's own repo. Before changing one,
 - AdaptiveRAG: https://github.com/Muskanpandey0304/AdaptiveRAG
 - TuringServe: https://github.com/Muskanpandey0304/TuringServe
 - Olist Revenue Leak Analysis: https://github.com/Muskanpandey0304/Olist_Revenue_Leak_Analysis
+- NotTwice: https://github.com/Muskanpandey0304/NotTwice
+- Leaf_Scanner: https://github.com/Muskanpandey0304/Leaf_Scanner
+- TuringSQL: https://github.com/Muskanpandey0304/TuringSQL
+- OfferLift: https://github.com/Muskanpandey0304/OfferLift
+- allergen-change-checker: https://github.com/Muskanpandey0304/allergen-change-checker

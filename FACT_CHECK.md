@@ -77,3 +77,7 @@ Smart India Hackathon 2024 (problem statement 1748) and 2025 (problem statement 
 2. **PeerQA.** The résumé says AdaptiveRAG was evaluated on PeerQA. It was, but the result is weak. The site now says so. If you would rather not show that, remove the last sentence of the AdaptiveRAG caveat in `src/content/projects.ts`.
 3. **"328 tests".** Correct, but only derivable from `docs/lab_notes.md`. Add the number to the TuringServe README.
 4. **Repeat this check** whenever a repo changes, because the site copies numbers by hand.
+
+## Added 2026-12-29: NotTwice, Leaf Scanner, TuringSQL, OfferLift, Allergen Change Checker
+
+Numbers were copied from the README of each project's local copy on D: (not re-run). Compare with GitHub before relying on them.

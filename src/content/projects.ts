@@ -176,6 +176,224 @@ export const caseStudies: Record<ProjectId, CaseStudy> = {
       { label: 'Live dashboard', href: 'https://muskanpandey0304.github.io/Olist_Revenue_Leak_Analysis' },
       { label: 'Source', href: repo('Olist_Revenue_Leak_Analysis') }
     ]
+  },
+  nottwice: {
+    id: 'nottwice',
+    title: 'NotTwice',
+    kicker: 'Exactly-once guard for AI agent tool calls',
+    stack: [
+      'Python',
+      'SQLite',
+      'Ollama',
+      'MCP'
+    ],
+    date: 'Dec 2026',
+    problem: 'An agent asks a tool to refund an order and the call times out. The refund may not have happened, may have happened with the reply lost, or may still be in progress. Retrying can refund the customer twice.',
+    built: [
+      'A guard that commits every action to a SQLite journal before sending it, then settles unknown outcomes: retry with the same key, look it up, or ask a person.',
+      'A fault-injection lab: a simulated shop with 8 tools and 9 fault types, graded by what really happened (no LLM judge).',
+      'Three ways to use it: your own Python functions, a LangGraph agent, or a proxy in front of any MCP server.'
+    ],
+    proved: [
+      'On a local 7B model (qwen2.5:7b, 950 runs), 92% of runs ended safely with the guard against 44% for the plain agent.',
+      'On tasks held back until the end, the gap was 90% against 82% and was not statistically significant (p = 0.55).'
+    ],
+    highlights: [
+      {
+        n: '92%',
+        l: 'safe runs with the guard (plain agent: 44%)'
+      },
+      {
+        n: '950',
+        l: 'runs, hypotheses written down first'
+      },
+      {
+        n: '90%',
+        l: 'on held-back tasks (plain agent: 82%, not significant)'
+      }
+    ],
+    method: {
+      setup: 'qwen2.5:7b through Ollama (temperature 0.5) on a 4 GB laptop GPU. 19 tasks and faults F0 to F4 for the main study; 5 tasks and one fault held back and run once at the end.',
+      metric: 'Safe: the action happened exactly once, or the agent correctly asked a person.',
+      checks: [
+        'Hypotheses and analysis were written down before the runs.',
+        'Paired tests on identical task, fault and seed (exact McNemar, Holm-adjusted).',
+        'Every model response is recorded, so a run can be replayed without a GPU.'
+      ],
+      caveat: 'One model and a simulated shop. All held-out failures came from one fault (a request that arrives after the guard has resent it); the guard was changed afterwards, so that fix is not part of the pre-registered study.'
+    },
+    links: [
+      {
+        label: 'Run inspector',
+        href: 'https://muskanpandey0304.github.io/NotTwice/'
+      },
+      {
+        label: 'Source',
+        href: repo('NotTwice')
+      }
+    ]
+  },
+  leafscanner: {
+    id: 'leafscanner',
+    title: 'Leaf Scanner',
+    kicker: 'Offline plant disease detection on a phone',
+    stack: [
+      'PyTorch',
+      'EfficientNet-B0',
+      'ONNX',
+      'Flutter'
+    ],
+    date: 'Dec 2026',
+    problem: 'Someone with a sick plant needs an answer on their own phone, in their own language, and needs to know when not to trust it.',
+    built: [
+      'An EfficientNet-B0 classifier fine-tuned on about 106k images: 155 conditions across 38 plants, plus an “unknown” class.',
+      'A Flutter Android app that runs the model on the phone with ONNX Runtime, and a small FastAPI web app.',
+      'Results and advice in English, Hindi and Marathi, read aloud, with calibrated confidence levels.'
+    ],
+    proved: [
+      '62.0% accuracy on real field photos (PlantDoc test split, 234 photos) and 77.4% on 4,957 PlantWild web photos.',
+      'When the app says “High” confidence (at least 70%), accuracy is 79% on PlantDoc and 90% on PlantWild.'
+    ],
+    highlights: [
+      {
+        n: '155',
+        l: 'conditions across 38 plants'
+      },
+      {
+        n: '62%',
+        l: 'accuracy on real field photos (PlantDoc)'
+      },
+      {
+        n: '3',
+        l: 'languages, offline on Android'
+      }
+    ],
+    method: {
+      setup: 'PlantVillage studio photos are used for training only. Accuracy is measured on held-out photos the model never saw.',
+      metric: 'Top-1 accuracy on PlantDoc (field photos) and on a held-out PlantWild slice (web photos, noisy labels).',
+      checks: [
+        'Temperature scaling on the validation set so confidence numbers mean something.',
+        'A test checks that the phone’s image preprocessing matches the Python pipeline.',
+        'Each condition has a reliability tier based on its test results.'
+      ],
+      caveat: 'Field accuracy is modest. 106 of the 155 conditions are rated weak or unproven, and the 93.8% scored on five newer plants is on plain-background photos, not field photos.'
+    },
+    links: [
+      {
+        label: 'Source',
+        href: repo('Leaf_Scanner')
+      }
+    ]
+  },
+  turingsql: {
+    id: 'turingsql',
+    title: 'TuringSQL',
+    kicker: 'Fine-tuned text-to-SQL for business questions',
+    stack: [
+      'PyTorch',
+      'QLoRA',
+      'SQL',
+      'Streamlit'
+    ],
+    date: 'Dec 2026',
+    problem: 'Turn a plain-English business question into SQL that runs on a real warehouse, and measure whether the answer is right.',
+    built: [
+      'A QLoRA fine-tune of Qwen2.5-Coder-1.5B on Spider and BIRD, scored by running the SQL (execution accuracy).',
+      'A 120-question benchmark on my Olist data warehouse, with the 80-question test set frozen by hash.',
+      'Serving on my own engine, TuringServe, and an “Ask Olist” app that runs only read-only queries.'
+    ],
+    proved: [
+      'On Spider dev, fine-tuning raised execution accuracy from 64.4% to 73.0% (p = 0.0001), and on BIRD dev from 18.4% to 24.4% (500 questions each).',
+      'On the frozen Olist test set it scored 38.8% against 31.2% for the base model, which is not significant (p = 0.18).',
+      'TuringServe gave the same output as Hugging Face on 80 of 80 prompts.'
+    ],
+    highlights: [
+      {
+        n: '73.0%',
+        l: 'Spider dev (base model: 64.4%)'
+      },
+      {
+        n: '24.4%',
+        l: 'BIRD dev (base model: 18.4%)'
+      },
+      {
+        n: '80/80',
+        l: 'outputs match Hugging Face when served'
+      }
+    ],
+    method: {
+      setup: 'Training and public-benchmark runs on a Kaggle T4. The Olist test set was run once per model.',
+      metric: 'Execution accuracy: the generated query and the correct query return the same rows.',
+      checks: [
+        'Exact McNemar tests between models on the same questions.',
+        'The grader was tested against the benchmark itself (correct vs correct gives 120/120).',
+        'The merged model was checked against the adapter on 50 outputs.'
+      ],
+      caveat: 'It is not accurate enough to trust without checking: on the business test set it answers fewer than 4 in 10 questions correctly. The benchmark questions were drafted with AI and reviewed by me.'
+    },
+    links: [
+      {
+        label: 'Source',
+        href: repo('TuringSQL')
+      }
+    ]
+  },
+  offerlift: {
+    id: 'offerlift',
+    title: 'OfferLift',
+    kicker: 'A/B testing and uplift modelling for offers',
+    stack: [
+      'Python',
+      'scikit-learn',
+      'LightGBM',
+      'Streamlit'
+    ],
+    date: 'Nov 2026',
+    problem: 'Who should get an offer, did the offer work, and how do you know?',
+    built: [
+      'A/B test analysis (effects with confidence intervals, variance reduction, sequential tests) and uplift learners, checked against established libraries.',
+      'A budget planner that prices each contact decision in money.',
+      'A live Streamlit dashboard that plans a campaign and analyses any uploaded A/B test CSV.'
+    ],
+    proved: [
+      'In a randomised email test (Hillstrom), the men’s email raised visits by 7.66 points (95% CI 6.91 to 8.40) on a base of 10.6%.',
+      'In 1,000 simulations with no real effect, naive peeking declared a false win 22.2% of the time; the sequential test (mSPRT) 1.5%.',
+      'On the SMS test (X5), the uplift model ranked who responds better than random; the “likely buyers” model was not shown to.'
+    ],
+    highlights: [
+      {
+        n: '+7.66 pp',
+        l: 'visits from the men’s email'
+      },
+      {
+        n: '22.2→1.5%',
+        l: 'false wins: peeking vs mSPRT'
+      },
+      {
+        n: '160k',
+        l: 'customers in the variance-reduction study'
+      }
+    ],
+    method: {
+      setup: 'Real randomised experiments (Hillstrom email, X5 RetailHero SMS) and a synthetic world where the true effect is known.',
+      metric: 'Lift with 95% confidence intervals, Qini for uplift ranking, and profit per 1,000 customers.',
+      checks: [
+        'The test split is read once per version, and each use is logged.',
+        'Every model is selected on the dev split.',
+        'CI fails if the results table drifts from the result files.'
+      ],
+      caveat: 'Money results are less certain than ranking: the planner’s profit gain over random contact has an interval that includes zero. Costs and margins are assumptions, and everything is offline.'
+    },
+    links: [
+      {
+        label: 'Live dashboard',
+        href: 'https://offerlift-muskan.streamlit.app/'
+      },
+      {
+        label: 'Source',
+        href: repo('OfferLift')
+      }
+    ]
   }
 };
 
@@ -184,6 +402,12 @@ export const moreBuilds: { title: string; date: string; text: string; href?: str
     title: 'AI Model Orchestrator',
     date: 'Aug 2026',
     text: 'A two-stage semantic router that sends each query to 1 of 14 cybersecurity expert domains and then to a task variant, using cosine similarity over BAAI/bge-large-en-v1.5 embeddings with an all-MiniLM-L6-v2 fallback. Ambiguous queries fall back to an LLM router on a confidence margin, and an async inference pipeline (AsyncOpenAI, httpx) adds domain-aware guided prompts and resilient output parsing.'
+  },
+  {
+    title: 'Allergen Change Checker',
+    date: 'Dec 2026',
+    text: 'A Rovo agent for Jira, built on Atlassian Forge for Codegeist 2026. When an ingredient changes, it finds every affected dish, including through sauces, creates one label-update task per dish and shows who to tell. Code, not the AI, decides what is affected, and missing information shows as UNKNOWN.',
+    href: repo('allergen-change-checker')
   },
   {
     title: 'Data Collection & Scraping for Model Training',
